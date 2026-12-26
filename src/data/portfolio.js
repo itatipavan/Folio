@@ -2,7 +2,7 @@ export const PROFILE = {
   name: "Pavan Tati",
   shortName: "Pavan",
   role: "React Developer",
-  company: "Druvo",
+  company: "Druvo Pvt Ltd",
   location: "Hyderabad, Telangana",
   email: "tp.pavantati@gmail.com",
   phone: "+91 7013316511",
@@ -18,7 +18,7 @@ export const PROFILE = {
 export const EXPERIENCE = [
   {
     id: "druvo-react-developer",
-    company: "Druvo",
+    company: "Druvo Pvt Ltd",
     location: "Hyderabad, Telangana",
     role: "React Developer",
     period: "Apr 2024 – Present",
@@ -53,7 +53,7 @@ export const EXPERIENCE = [
   },
   {
     id: "druvo-react-intern",
-    company: "Druvo",
+    company: "Druvo Pvt Ltd",
     location: "Hyderabad, Telangana",
     role: "React Developer Intern",
     period: "Mar 2024 – Apr 2024",
@@ -97,7 +97,7 @@ export const PROJECTS = [
     githubUrl: null,
     featured: true,
     date: "2024 – Present",
-    company: "Druvo",
+    company: "Druvo Pvt Ltd",
     accessNote: "Private enterprise platform",
   },
   {
@@ -118,7 +118,7 @@ export const PROJECTS = [
     githubUrl: null,
     featured: true,
     date: "2024 – Present",
-    company: "Druvo",
+    company: "Druvo Pvt Ltd",
     accessNote: "Private enterprise platform",
   },
   {
@@ -159,7 +159,7 @@ export const PROJECTS = [
     githubUrl: null,
     featured: false,
     date: "2024 – Present",
-    company: "Druvo",
+    company: "Druvo Pvt Ltd",
     accessNote: "Private enterprise platform",
   },
   {
