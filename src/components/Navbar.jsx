@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 
 const NAV_ITEMS = [
@@ -114,7 +114,16 @@ const Navbar = () => {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex">
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-white"
+            >
+              <FileText className="h-4 w-4 text-brass-light" />
+              <span>Resume</span>
+            </a>
             <a
               href="#contact"
               className="inline-flex items-center gap-1.5 rounded-full border border-brass-light/40 bg-brass-light/10 px-4 py-2 text-sm font-medium text-brass-light transition-all duration-200 hover:border-brass-light hover:bg-brass-light hover:text-ink"
@@ -185,9 +194,19 @@ const Navbar = () => {
                 );
               })}
               <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-brass-light/60 hover:text-brass-light"
+              >
+                <FileText className="h-4 w-4 text-brass-light" />
+                <span>View Resume (PDF)</span>
+              </a>
+              <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-brass-light px-4 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-brass-light px-4 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />

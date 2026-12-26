@@ -8,6 +8,7 @@ import {
   Briefcase,
   Building2,
   MapPin,
+  Download,
 } from "lucide-react";
 import Pavan from "../assets/Pavan.JPG";
 import { calculateExperience } from "../utils/common";
@@ -39,12 +40,12 @@ const Hero = () => {
                 {PROFILE.name}
               </h1>
               <p className="max-w-2xl text-xl font-light leading-relaxed text-slate-300 sm:text-2xl">
-                Building dependable{" "}
+                Building{" "}
                 <span className="font-normal text-white">
-                  industrial B2B SaaS platforms
+                  B2B ERP, CRM, HRM, and billing platforms
                 </span>{" "}
-                — ERP, CRM, HRM, and Billing systems engineered with React.js,
-                Redux, and Django.
+                for healthcare, jewellery retail, and construction clients with
+                React, Redux, and Django REST APIs.
               </p>
             </div>
 
@@ -81,10 +82,12 @@ const Hero = () => {
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </a>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brass-light/60 hover:text-brass-light"
+                  href={PROFILE.resumeUrl}
+                  download={PROFILE.resumeFilename}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brass-light/60 hover:text-brass-light"
                 >
-                  <span>Get in Touch</span>
+                  <Download className="h-4 w-4" />
+                  <span>Resume</span>
                 </a>
               </div>
 

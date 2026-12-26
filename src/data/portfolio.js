@@ -2,15 +2,81 @@ export const PROFILE = {
   name: "Pavan Tati",
   shortName: "Pavan",
   role: "React Developer",
-  company: "Dhruva Software Solutions",
-  location: "Hyderabad, India",
-  email: "itatipavan@gmail.com",
+  company: "Druvo",
+  location: "Hyderabad, Telangana",
+  email: "tp.pavantati@gmail.com",
   phone: "+91 7013316511",
   phoneHref: "tel:+917013316511",
   github: "https://github.com/itatipavan",
   linkedin: "https://www.linkedin.com/in/pavantati/",
+  portfolioUrl: "https://portfolio-pavantati.netlify.app",
+  resumeUrl: "/Pavan_Tati_React_Developer_Resume.pdf",
+  resumeFilename: "Pavan_Tati_React_Developer_Resume.pdf",
   experienceStart: "2024-03-01",
 };
+
+export const EXPERIENCE = [
+  {
+    id: "druvo-react-developer",
+    company: "Druvo",
+    location: "Hyderabad, Telangana",
+    role: "React Developer",
+    period: "Apr 2024 – Present",
+    current: true,
+    highlights: [
+      {
+        label: "Industrial Software Suite",
+        detail:
+          "Led frontend development of enterprise HRM, ERP, and CRM applications for Ayurvedic Healthcare, Retail Jewellery, and Construction clients using React and Redux.",
+      },
+      {
+        label: "Billing & Auditing",
+        detail:
+          "Built dynamic billing and auditing modules handling complex calculations, tax logic, and real-time invoice generation.",
+      },
+      {
+        label: "Data Visualisation",
+        detail:
+          "Developed reporting dashboards for jewellery clients visualising sales data, stock levels, and audit logs for faster inventory tracking and discrepancy checks.",
+      },
+      {
+        label: "Security (RBAC)",
+        detail:
+          "Implemented role-based access control (Admin, Manager, Staff) across all applications to restrict data and actions by user level.",
+      },
+      {
+        label: "API Integration",
+        detail:
+          "Integrated Django REST APIs backed by MySQL for high-volume transactional data with validation and error handling for reliable data sync.",
+      },
+    ],
+  },
+  {
+    id: "druvo-react-intern",
+    company: "Druvo",
+    location: "Hyderabad, Telangana",
+    role: "React Developer Intern",
+    period: "Mar 2024 – Apr 2024",
+    current: false,
+    highlights: [
+      {
+        label: "Legacy Migration",
+        detail:
+          "Migrated legacy static pages to dynamic React components and resolved UI/UX issues; converted to a full-time role within one month.",
+      },
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    id: "btech-ece",
+    degree: "B.Tech, Electronics and Communication Engineering",
+    institution: "Nalla Malla Reddy Engineering College",
+    location: "Hyderabad, Telangana",
+    period: "Graduated May 2024",
+  },
+];
 
 export const PROJECTS = [
   {
@@ -18,20 +84,20 @@ export const PROJECTS = [
     title: "Industrial Software Suite (ERP/CRM/HRM)",
     category: "Enterprise SaaS",
     description:
-      "Enterprise-grade applications for Ayurvedic Healthcare, Retail Jewellery, and Construction sectors. Features comprehensive modules for human resources, customer relations, and business operations management.",
+      "Enterprise-grade HRM, ERP, and CRM applications for Ayurvedic Healthcare, Retail Jewellery, and Construction clients built with React and Redux.",
     highlights: [
-      "Modular React.js & Redux architecture serving multiple industry verticals",
-      "Role-aware dashboards for HR, CRM, and day-to-day operational workflows",
-      "Integrated tightly with Django RESTful APIs and MySQL reporting tables",
+      "Led frontend development across modular HRM, ERP, and CRM suites",
+      "Implemented role-based access control (Admin, Manager, Staff) across applications",
+      "Integrated Django REST APIs backed by MySQL with validation and error handling",
     ],
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000&h=660",
-    tech: ["React.js", "Redux", "Django", "MySQL", "RESTful APIs"],
+    tech: ["React.js", "Redux", "Django REST", "MySQL", "RBAC"],
     liveUrl: null,
     githubUrl: null,
     featured: true,
-    date: "2024",
-    company: "Dhruva Software Solutions",
+    date: "2024 – Present",
+    company: "Druvo",
     accessNote: "Private enterprise platform",
   },
   {
@@ -39,11 +105,11 @@ export const PROJECTS = [
     title: "Billing & Auditing System",
     category: "Enterprise SaaS",
     description:
-      "Engineered dynamic billing and auditing modules handling complex calculations, tax logic, and real-time invoice generation. Implemented for multiple industries with zero data loss in high-volume transactions.",
+      "Dynamic billing and auditing modules handling complex calculations, tax logic, and real-time invoice generation for high-volume transactional workflows.",
     highlights: [
-      "Dynamic invoice line-item engine with accurate tax and discount computation",
-      "High-volume transactional reliability with complete audit trail visibility",
-      "Protected billing workflows using role-based access control (RBAC)",
+      "Real-time invoice calculation engine handling complex billing and tax logic",
+      "High-volume transactional data sync backed by Django REST APIs and MySQL",
+      "Protected billing actions by user level using RBAC (Admin, Manager, Staff)",
     ],
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000&h=660",
@@ -51,8 +117,8 @@ export const PROJECTS = [
     liveUrl: null,
     githubUrl: null,
     featured: true,
-    date: "2024",
-    company: "Dhruva Software Solutions",
+    date: "2024 – Present",
+    company: "Druvo",
     accessNote: "Private enterprise platform",
   },
   {
@@ -60,11 +126,11 @@ export const PROJECTS = [
     title: "Student Consultancy Migration Portal",
     category: "Client & Personal",
     description:
-      'Complete migration portal for "Overseas Radius" managing study-abroad applications. Features multi-step application forms, document uploader, and comprehensive status tracking dashboards.',
+      'Complete portal for "Overseas Radius" managing student study-abroad applications, featuring multi-step application forms, a document uploader, and status-tracking dashboards.',
     highlights: [
-      "Guided multi-step intake forms with client-side validation",
-      "Document upload experience streamlined for applicants and counselors",
-      "Clear application status tracking across every migration milestone",
+      "Guided multi-step study-abroad application forms with client-side validation",
+      "Document uploader streamlined for applicants and counsellors",
+      "Status-tracking dashboards across every migration milestone",
     ],
     image:
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=1000&h=660",
@@ -80,20 +146,20 @@ export const PROJECTS = [
     title: "Reporting Dashboard for Jewellery Business",
     category: "Enterprise SaaS",
     description:
-      "Comprehensive analytics dashboard visualizing sales data, inventory stock levels, and audit logs using React charting libraries. Delivers actionable insights for retail jewellery operations.",
+      "Reporting dashboards for retail jewellery clients visualising sales data, stock levels, and audit logs for faster inventory tracking and discrepancy checks.",
     highlights: [
-      "Interactive sales, inventory, and audit visualizations for store managers",
-      "Structured Django REST API consumption for fast report filtering",
-      "Clear tabular and chart views tailored to daily retail operations",
+      "Visualised sales data, live stock levels, and audit logs for jewellery clients",
+      "Enabled faster inventory tracking and discrepancy checks for operations teams",
+      "Connected cleanly to Django REST APIs with reliable error handling",
     ],
     image:
       "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&q=80&w=1000&h=660",
-    tech: ["React.js", "Chart Libraries", "Data Visualization", "Django REST"],
+    tech: ["React.js", "Data Visualisation", "Django REST", "MySQL"],
     liveUrl: null,
     githubUrl: null,
     featured: false,
-    date: "2024",
-    company: "Dhruva Software Solutions",
+    date: "2024 – Present",
+    company: "Druvo",
     accessNote: "Private enterprise platform",
   },
   {
@@ -101,11 +167,11 @@ export const PROJECTS = [
     title: "Service Visit Booking Application",
     category: "Client & Personal",
     description:
-      "Responsive appointment scheduling tool allowing users to book service visits seamlessly. Implemented comprehensive form validation and state management for error-free bookings.",
+      "Responsive appointment scheduling tool for booking service visits, with form validation and state management for error-free bookings.",
     highlights: [
-      "Responsive scheduling interface optimized for mobile and desktop booking",
+      "Responsive scheduling interface tailored for mobile and desktop booking",
       "Thorough form validation preventing incomplete or malformed submissions",
-      "Clean component-driven state management for reliable user flows",
+      "Clean state management ensuring error-free booking flows",
     ],
     image:
       "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80&w=1000&h=660",
@@ -118,14 +184,14 @@ export const PROJECTS = [
   },
   {
     id: "developer-portfolio",
-    title: "Professional Developer Portfolio",
+    title: "Personal Developer Portfolio",
     category: "Client & Personal",
     description:
-      "Modern, high-performance portfolio showcasing technical skills and live project demos. Built with Vite, React, Tailwind CSS, and EmailJS integration.",
+      "Showcases technical skills and live project demos; scored 100/100 on Lighthouse performance. Built with React, Vite, Tailwind CSS, and EmailJS.",
     highlights: [
-      "Responsive editorial layout pairing Playfair Display with Inter & JetBrains Mono",
-      "Interactive project filtering, accessible detail modals, and copy-to-clipboard contact",
-      "Optimized asset loading, scroll reveals, and reduced-motion accessibility",
+      "Scored 100/100 on Lighthouse performance",
+      "Interactive project filtering, accessible detail modals, and floating scroll-to-top",
+      "Integrated resume PDF preview/download and EmailJS contact form",
     ],
     image:
       "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=1000&h=660",
@@ -141,9 +207,10 @@ export const PROJECTS = [
 export const SKILL_CATEGORIES = [
   {
     id: "frontend",
-    category: "Frontend Development",
+    category: "Frontend",
     shortLabel: "Frontend",
-    description: "Component architecture, state predictability, and accessible responsive UI.",
+    description:
+      "Component architecture, predictable state management, and responsive UI craft.",
     skills: [
       { name: "React.js", level: 95, tier: "Core" },
       { name: "Redux", level: 90, tier: "Core" },
@@ -157,37 +224,39 @@ export const SKILL_CATEGORIES = [
     id: "backend",
     category: "Backend & Database",
     shortLabel: "Backend",
-    description: "API design, relational data modeling, and seamless frontend-backend integration.",
+    description:
+      "RESTful API integration backed by Python, Django, and relational databases.",
     skills: [
       { name: "Django REST Framework", level: 90, tier: "Core" },
-      { name: "RESTful APIs", level: 90, tier: "Core" },
       { name: "Python", level: 85, tier: "Proficient" },
       { name: "Django", level: 85, tier: "Proficient" },
       { name: "MySQL", level: 85, tier: "Proficient" },
     ],
   },
   {
-    id: "domain",
-    category: "Domain Expertise",
-    shortLabel: "Domain",
-    description: "Hands-on delivery across complex, multi-tenant industrial B2B workflows.",
+    id: "concepts",
+    category: "Concepts & Domain",
+    shortLabel: "Concepts",
+    description:
+      "Applied engineering patterns across industrial B2B SaaS workflows and security.",
     skills: [
-      { name: "Industrial ERP / CRM", level: 90, tier: "Core" },
-      { name: "Billing Systems", level: 90, tier: "Core" },
+      { name: "RESTful API Integration", level: 90, tier: "Core" },
+      { name: "Role-Based Access Control (RBAC)", level: 90, tier: "Core" },
+      { name: "Billing & Tax Logic", level: 90, tier: "Core" },
+      { name: "State Management", level: 90, tier: "Core" },
       { name: "Report Generation", level: 85, tier: "Proficient" },
-      { name: "RBAC Security", level: 85, tier: "Proficient" },
+      { name: "Form Validation & Responsive Design", level: 90, tier: "Proficient" },
     ],
   },
   {
     id: "tools",
     category: "Tools & Workflow",
     shortLabel: "Tools",
-    description: "Day-to-day engineering tooling for reliable debugging, testing, and deployment.",
+    description:
+      "Day-to-day tooling for version control, API verification, and collaboration.",
     skills: [
-      { name: "VS Code", level: 95, tier: "Core" },
       { name: "Git & GitHub", level: 90, tier: "Core" },
       { name: "Postman", level: 85, tier: "Proficient" },
-      { name: "Netlify", level: 80, tier: "Familiar" },
     ],
   },
 ];

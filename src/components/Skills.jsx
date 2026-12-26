@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 const CATEGORY_ICONS = {
   frontend: Code2,
   backend: Database,
+  concepts: Briefcase,
   domain: Briefcase,
   tools: Wrench,
 };

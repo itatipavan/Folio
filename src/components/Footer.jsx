@@ -43,6 +43,16 @@ const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={PROFILE.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brass-light transition-colors hover:text-white"
+                >
+                  Resume (PDF)
+                </a>
+              </li>
             </ul>
           </div>
 
