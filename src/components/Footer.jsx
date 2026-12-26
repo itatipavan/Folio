@@ -1,105 +1,106 @@
 import React from "react";
-import { Github, Linkedin, Mail, Heart, Code2 } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { PROFILE } from "../data/portfolio";
 
 const Footer = () => {
-  return (
-    <footer className="relative bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white py-16 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div
-          className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-      </div>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-purple-600 to-blue-500">
-                <Code2 className="h-6 w-6 text-white" />
-              </div>
-              <span className="text-2xl font-bold">Portfolio</span>
-            </div>
-            <p className="text-gray-400 leading-relaxed">
-              Crafting beautiful and functional web experiences with modern
-              technologies.
+  return (
+    <footer className="border-t border-white/10 bg-ink text-slate-300">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-12">
+          {/* Brand */}
+          <div className="space-y-4 md:col-span-5">
+            <a href="#hero" className="inline-flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-brass-light/50 bg-brass-light/10 font-mono text-xs font-semibold tracking-wider text-brass-light">
+                PT
+              </span>
+              <span className="font-display text-xl font-semibold text-white">
+                {PROFILE.name}
+              </span>
+            </a>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+              React Developer building dependable industrial B2B SaaS platforms,
+              ERP/CRM suites, and responsive web experiences.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <div className="space-y-2">
-              {["About", "Projects", "Skills", "Contact"].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="block text-gray-400 hover:text-white hover:translate-x-2 transition-all duration-300"
-                >
-                  {item}
-                </a>
+          <div className="md:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-brass-light">
+              Navigation
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {["Home", "About", "Projects", "Skills", "Contact"].map((item) => (
+                <li key={item}>
+                  <a
+                    href={`#${item === "Home" ? "hero" : item.toLowerCase()}`}
+                    className="text-slate-400 transition-colors hover:text-white"
+                  >
+                    {item}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Social Links */}
-          <div>
-            <h3 className="text-xl font-bold mb-4">Connect With Me</h3>
-            <div className="flex gap-4">
+          {/* Socials */}
+          <div className="md:col-span-4">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-brass-light">
+              Connect
+            </h3>
+            <div className="mt-4 flex gap-3">
               {[
                 {
                   icon: Github,
-                  href: "https://github.com/itatipavan",
+                  href: PROFILE.github,
                   label: "GitHub",
                 },
                 {
                   icon: Linkedin,
-                  href: "https://www.linkedin.com/in/pavantati/",
+                  href: PROFILE.linkedin,
                   label: "LinkedIn",
                 },
                 {
                   icon: Mail,
-                  href: "mailto:itatipavan@gmail.com",
+                  href: `mailto:${PROFILE.email}`,
                   label: "Email",
                 },
-              ].map((social, index) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all duration-300 transform hover:scale-110 hover:-translate-y-1"
-                    aria-label={social.label}
-                    data-testid={`footer-${social.label.toLowerCase()}`}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </a>
-                );
-              })}
+              ].map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  aria-label={label}
+                  data-testid={`footer-${label.toLowerCase()}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-300 transition-colors hover:border-brass-light hover:text-brass-light"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
-            <p className="mt-6 text-gray-400 text-sm">
-              Feel free to reach out for collaborations or just a friendly chat!
+            <p className="mt-4 text-sm text-slate-400">
+              {PROFILE.location} · Open to meaningful engineering work.
             </p>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2 text-gray-400">
-              <span>Made with</span>
-              <Heart className="h-4 w-4 text-red-500 animate-pulse" />
-              <span>by Pavan Tati</span>
-            </div>
-            <p className="text-gray-400 text-sm">
-              © {new Date().getFullYear()} All rights reserved.
-            </p>
-          </div>
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+          </p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="group inline-flex items-center gap-2 font-mono uppercase tracking-widest text-slate-400 transition-colors hover:text-brass-light"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </div>
     </footer>

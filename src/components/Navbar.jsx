@@ -1,172 +1,202 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { PROFILE } from "../data/portfolio";
+
+const NAV_ITEMS = [
+  { name: "Home", href: "#hero" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+  { name: "Contact", href: "#contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const updateOnScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 24);
 
-      // Update active section based on scroll position
-      const sections = ["hero", "about", "projects", "skills", "contact"];
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(section);
-            break;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0);
+
+      // Highlight Contact when scrolled to the bottom of the page
+      if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const sectionIds = NAV_ITEMS.map((item) => item.href.slice(1));
+      let current = "hero";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140) {
+            current = id;
           }
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateOnScroll();
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateOnScroll);
   }, []);
 
-  const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Skills", href: "#skills" },
-    { name: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-500 backdrop-blur-xl border-b ${
-        scrolled ? "shadow-2xl" : "border-opacity-0"
-      }`}
-      style={
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? {
-              backgroundColor: "rgba(26, 26, 46, 0.7)",
-              borderColor: "rgba(212, 175, 55, 0.2)",
-            }
-          : {
-              backgroundColor: "rgba(26, 26, 46, 0.4)",
-              borderColor: "transparent",
-            }
-      }
+          ? "bg-ink/90 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/10"
+          : "bg-transparent border-b border-transparent"
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <a href="#hero" className="flex items-center group">
-            <div
-              className="p-2.5 rounded-2xl transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-12"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-rose))",
-              }}
-            >
-              <Sparkles className="h-6 w-6 text-white" />
-            </div>
-            <span className="ml-3 text-2xl font-bold font-display gradient-text">
-              Portfolio
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8"
+      >
+        <div className="flex h-20 items-center justify-between">
+          {/* Brand */}
+          <a
+            href="#hero"
+            className="group flex items-center gap-3 rounded-lg"
+            aria-label={`${PROFILE.name} — Back to top`}
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-md border border-brass-light/50 bg-brass-light/10 font-mono text-xs font-semibold tracking-wider text-brass-light transition-colors duration-300 group-hover:bg-brass-light group-hover:text-ink">
+              PT
+            </span>
+            <span className="font-display text-lg font-semibold tracking-tight text-white">
+              {PROFILE.name}
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="flex items-center space-x-1">
-              {navItems.map((item) => (
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV_ITEMS.map((item) => {
+              const id = item.href.slice(1);
+              const isActive = activeSection === id;
+              return (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`relative px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 group ${
-                    activeSection === item.href.slice(1)
-                      ? "text-white"
-                      : scrolled
-                        ? "text-gray-300 hover:text-white"
-                        : "text-white/80 hover:text-white"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? "text-brass-light"
+                      : "text-slate-300 hover:text-white"
                   }`}
                 >
-                  <span className="relative z-10">{item.name}</span>
-
-                  {/* Active indicator */}
-                  {activeSection === item.href.slice(1) && (
-                    <span
-                      className="absolute inset-0 rounded-xl opacity-20"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-rose))",
-                      }}
-                    ></span>
-                  )}
-
-                  {/* Hover effect */}
+                  {item.name}
                   <span
-                    className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-10 transition-opacity duration-300"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-rose))",
-                    }}
-                  ></span>
+                    className={`absolute bottom-0.5 left-4 right-4 h-px bg-brass-light transition-transform duration-300 origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </a>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2.5 rounded-xl transition-all duration-300 glass-dark"
-              style={{ color: "var(--color-accent-gold)" }}
-              aria-label="Toggle menu"
+          {/* Desktop CTA */}
+          <div className="hidden md:flex">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 rounded-full border border-brass-light/40 bg-brass-light/10 px-4 py-2 text-sm font-medium text-brass-light transition-all duration-200 hover:border-brass-light hover:bg-brass-light hover:text-ink"
             >
-              {isOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-slate-200 transition-colors hover:border-brass-light/50 hover:text-brass-light md:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav-menu"
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+      </nav>
+
+      {/* Reading progress indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-[2px] w-full bg-transparent"
+      >
+        <div
+          className="h-full origin-left bg-brass-light transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div
-          className="md:hidden backdrop-blur-xl shadow-2xl border-t"
-          style={{
-            backgroundColor: "rgba(26, 26, 46, 0.85)",
-            borderColor: "rgba(212, 175, 55, 0.2)",
-          }}
-        >
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navItems.map((item) => (
+        <>
+          <div
+            className="fixed inset-0 top-20 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            id="mobile-nav-menu"
+            className="relative z-50 border-t border-white/10 bg-ink-soft/95 backdrop-blur-md md:hidden"
+          >
+            <div className="mx-auto max-w-7xl space-y-1 px-5 py-4">
+              {NAV_ITEMS.map((item) => {
+                const id = item.href.slice(1);
+                const isActive = activeSection === id;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => setIsOpen(false)}
+                    className={`flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+                      isActive
+                        ? "bg-brass-light/15 text-brass-light"
+                        : "text-slate-200 hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-brass-light" />
+                    )}
+                  </a>
+                );
+              })}
               <a
-                key={item.name}
-                href={item.href}
-                className={`block px-4 py-3 rounded-xl text-base font-semibold transition-all duration-300 ${
-                  activeSection === item.href.slice(1)
-                    ? "text-white"
-                    : "text-gray-300 hover:text-white"
-                }`}
-                style={
-                  activeSection === item.href.slice(1)
-                    ? {
-                        background:
-                          "linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-rose))",
-                        opacity: 0.2,
-                      }
-                    : {}
-                }
+                href="#contact"
                 onClick={() => setIsOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-brass-light px-4 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
               >
-                {item.name}
+                <span>Start a Conversation</span>
+                <ArrowUpRight className="h-4 w-4" />
               </a>
-            ))}
+            </div>
           </div>
-        </div>
+        </>
       )}
-    </nav>
+    </header>
   );
 };
 

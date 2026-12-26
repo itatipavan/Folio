@@ -1,214 +1,172 @@
 import React from "react";
-import { Github, Linkedin, Mail, ArrowDown, Sparkles } from "lucide-react";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ArrowDown,
+  ArrowRight,
+  Briefcase,
+  Building2,
+  MapPin,
+} from "lucide-react";
 import Pavan from "../assets/Pavan.JPG";
 import { calculateExperience } from "../utils/common";
+import { PROFILE } from "../data/portfolio";
 
 const Hero = () => {
+  const experience = calculateExperience();
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ backgroundColor: "var(--color-primary)" }}
+      className="surface-ink-textured noise-overlay relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 lg:pt-32 lg:pb-24"
     >
-      {/* Elegant Background Gradient */}
-      <div className="absolute inset-0 opacity-40">
-        <div
-          className="absolute top-0 left-0 w-full h-full"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 20%, var(--color-accent-gold) 0%, transparent 50%), radial-gradient(circle at 70% 80%, var(--color-accent-rose) 0%, transparent 50%)",
-            filter: "blur(100px)",
-          }}
-        ></div>
-      </div>
-
-      {/* Elegant Floating Particles */}
-      <div className="absolute inset-0 overflow-hidden opacity-20">
-        <div
-          className="particle w-20 h-20 rounded-full top-20 left-20"
-          style={{
-            backgroundColor: "var(--color-accent-gold)",
-            animationDelay: "0s",
-          }}
-        ></div>
-        <div
-          className="particle w-32 h-32 rounded-full top-40 right-32"
-          style={{
-            backgroundColor: "var(--color-accent-rose)",
-            animationDelay: "2s",
-          }}
-        ></div>
-        <div
-          className="particle w-24 h-24 rounded-full bottom-32 left-40"
-          style={{
-            backgroundColor: "var(--color-accent-sage)",
-            animationDelay: "4s",
-          }}
-        ></div>
-        <div
-          className="particle w-16 h-16 rounded-full bottom-20 right-20"
-          style={{
-            backgroundColor: "var(--color-accent-gold)",
-            animationDelay: "1s",
-          }}
-        ></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Profile Image */}
-          <div className="flex flex-col items-center lg:items-start space-y-8 slide-in-left">
-            <div className="relative group">
-              {/* Glow effect */}
-              <div
-                className="absolute -inset-2 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 glow"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-rose), var(--color-accent-sage))",
-                }}
-              ></div>
-
-              {/* Image container */}
-              <div
-                className="relative w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform transition duration-700 group-hover:scale-105"
-                style={{
-                  border: "3px solid",
-                  borderColor: "var(--color-accent-gold)",
-                }}
-              >
-                <img
-                  src={Pavan}
-                  alt="Pavan Tati"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column — Editorial Intro */}
+          <div className="order-2 space-y-8 lg:order-1 lg:col-span-7">
+            <div className="hero-rise" style={{ animationDelay: "60ms" }}>
+              <span className="eyebrow text-brass-light">
+                {PROFILE.role} · {PROFILE.location}
+              </span>
             </div>
 
-            {/* Social Links */}
-            <div className="flex space-x-4">
-              <a
-                href="https://github.com/itatipavan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 glass-dark rounded-2xl transform transition-all duration-300 hover:scale-110 hover:-rotate-6"
-                style={{ color: "var(--color-accent-gold)" }}
-                aria-label="GitHub Profile"
-              >
-                <Github className="h-6 w-6" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/pavantati/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 glass-dark rounded-2xl transform transition-all duration-300 hover:scale-110 hover:-rotate-6"
-                style={{ color: "var(--color-accent-gold)" }}
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a
-                href="mailto:itatipavan@gmail.com"
-                className="p-4 glass-dark rounded-2xl transform transition-all duration-300 hover:scale-110 hover:-rotate-6"
-                style={{ color: "var(--color-accent-gold)" }}
-                aria-label="Email Contact"
-              >
-                <Mail className="h-6 w-6" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column - Main Content */}
-          <div className="text-center lg:text-left space-y-8 slide-in-right">
-            <div className="space-y-6">
-              {/* Badge */}
-              <div
-                className="inline-flex items-center gap-2 px-5 py-2.5 glass-dark rounded-full text-sm font-bold tracking-wider"
-                style={{ color: "var(--color-accent-gold)" }}
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>WELCOME TO MY PORTFOLIO</span>
-              </div>
-
-              {/* Main Heading */}
-              <h1
-                className="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-tight font-display"
-                style={{ color: "var(--color-ivory)" }}
-              >
-                Pavan Tati
+            <div
+              className="hero-rise space-y-5"
+              style={{ animationDelay: "140ms" }}
+            >
+              <h1 className="font-display text-5xl font-semibold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                {PROFILE.name}
               </h1>
-
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold gradient-text">
-                React Developer
-              </h2>
-
-              {/* Quick Info */}
-              <div
-                className="space-y-3 text-lg"
-                style={{ color: "var(--color-silver)" }}
-              >
-                <p className="flex items-center justify-center lg:justify-start gap-2">
-                  <span className="text-2xl">💼</span>
-                  <span>
-                    {calculateExperience()} Years Experience in Industrial B2B
-                    SaaS Platforms
-                  </span>
-                </p>
-                <p className="flex items-center justify-center lg:justify-start gap-2">
-                  <span className="text-2xl">🏢</span>
-                  <span>React Developer @ Dhruva Software Solutions</span>
-                </p>
-                <p className="flex items-center justify-center lg:justify-start gap-2">
-                  <span className="text-2xl">📍</span>
-                  <span>Hyderabad, India</span>
-                </p>
-              </div>
-
-              {/* Description */}
-              <p
-                className="text-xl md:text-2xl font-light leading-relaxed"
-                style={{ color: "var(--color-silver)" }}
-              >
-                Specializing in building complex ERP, CRM, HRM, and Billing
-                Systems with React.js, Redux, and Django
+              <p className="max-w-2xl text-xl font-light leading-relaxed text-slate-300 sm:text-2xl">
+                Building dependable{" "}
+                <span className="font-normal text-white">
+                  industrial B2B SaaS platforms
+                </span>{" "}
+                — ERP, CRM, HRM, and Billing systems engineered with React.js,
+                Redux, and Django.
               </p>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-              <a
-                href="#projects"
-                className="group inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white btn-gradient rounded-2xl transition-all duration-300 shadow-2xl hover-scale"
-              >
-                <span>View My Work</span>
-                <ArrowDown className="ml-2 h-5 w-5 group-hover:animate-bounce" />
-              </a>
+            {/* Key facts with crisp Lucide icons */}
+            <div
+              className="hero-rise flex flex-wrap gap-x-6 gap-y-3 border-y border-white/10 py-5 text-sm text-slate-300"
+              style={{ animationDelay: "220ms" }}
+            >
+              <div className="flex items-center gap-2">
+                <Briefcase className="h-4 w-4 text-brass-light" />
+                <span>{experience} Years Experience</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-brass-light" />
+                <span>{PROFILE.company}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-brass-light" />
+                <span>{PROFILE.location}</span>
+              </div>
+            </div>
 
-              <a
-                href="#contact"
-                className="group inline-flex items-center justify-center px-8 py-4 text-lg font-bold rounded-2xl transition-all duration-300 glass-dark hover-scale"
-                style={{ color: "var(--color-accent-gold)" }}
-              >
-                <span>Get In Touch</span>
-                <Mail className="ml-2 h-5 w-5" />
-              </a>
+            {/* Actions & Socials */}
+            <div
+              className="hero-rise flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between lg:justify-start lg:gap-8"
+              style={{ animationDelay: "300ms" }}
+            >
+              <div className="flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-brass-light px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ebd074]"
+                >
+                  <span>View Selected Work</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brass-light/60 hover:text-brass-light"
+                >
+                  <span>Get in Touch</span>
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {[
+                  {
+                    icon: Github,
+                    href: PROFILE.github,
+                    label: "GitHub Profile",
+                  },
+                  {
+                    icon: Linkedin,
+                    href: PROFILE.linkedin,
+                    label: "LinkedIn Profile",
+                  },
+                  {
+                    icon: Mail,
+                    href: `mailto:${PROFILE.email}`,
+                    label: "Send Email",
+                  },
+                ].map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-slate-300 transition-colors duration-200 hover:border-brass-light hover:text-brass-light"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom Wave - Updated color */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <svg
-          viewBox="0 0 1440 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-auto"
-        >
-          <path
-            d="M0 0L60 10C120 20 240 40 360 46.7C480 53 600 47 720 43.3C840 40 960 40 1080 46.7C1200 53 1320 67 1380 73.3L1440 80V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V0Z"
-            fill="#faf9f6"
-          />
-        </svg>
+          {/* Right Column — Editorial Framed Portrait */}
+          <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
+            <figure
+              className="hero-rise relative w-full max-w-[320px] sm:max-w-[360px]"
+              style={{ animationDelay: "180ms" }}
+            >
+              {/* Architectural offset hairline frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-4 -right-4 h-full w-full rounded-2xl border border-brass-light/30"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-ink-soft shadow-2xl shadow-black/40">
+                <img
+                  src={Pavan}
+                  alt={`${PROFILE.name} — ${PROFILE.role}`}
+                  className="aspect-[4/5] w-full object-cover object-top"
+                  loading="eager"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent px-5 pb-4 pt-12">
+                  <figcaption className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-slate-200">
+                    <span>{PROFILE.role}</span>
+                    <span className="text-brass-light">Since 2024</span>
+                  </figcaption>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        {/* Minimal scroll indicator */}
+        <div className="mt-16 hidden items-center justify-between border-t border-white/10 pt-6 lg:flex">
+          <span className="font-mono text-xs tracking-wider text-slate-400">
+            ERP · CRM · HRM · BILLING SYSTEMS
+          </span>
+          <a
+            href="#about"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400 transition-colors hover:text-brass-light"
+          >
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+          </a>
+        </div>
       </div>
     </section>
   );

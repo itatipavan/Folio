@@ -1,41 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  // theme: {
-  //   extend: {
-  //     animation: {
-  //       'fly-in': 'fly-in 1s ease forwards'
-  //     },
-  //     keyframes: {
-  //       'fly-in': {
-  //         '0%': {
-  //           transform: 'translate(var(--tw-translate-x), var(--tw-translate-y))',
-  //           opacity: '0'
-  //         },
-  //         '100%': {
-  //           transform: 'translate(0, 0)',
-  //           opacity: '1'
-  //         }
-  //       }
-  //     }
-  //   }
-  // },
   theme: {
     extend: {
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in',
-        'pulse': 'pulse 1.5s infinite',
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        display: ['Playfair Display', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        }
-      }
-    }
-  },
-  theme: {
-    extend: {},
+      colors: {
+        ink: {
+          DEFAULT: '#0F172A',
+          soft: '#162036',
+          muted: '#1E293B',
+        },
+        paper: {
+          DEFAULT: '#FAF8F5',
+          pure: '#FFFFFF',
+          warm: '#F3EFE8',
+        },
+        brass: {
+          DEFAULT: '#C59B27',
+          light: '#E0BA52',
+          dark: '#9A7616',
+        },
+      },
+    },
   },
   plugins: [],
 };
